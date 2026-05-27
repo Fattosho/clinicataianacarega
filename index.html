@@ -227,51 +227,6 @@ body::before {
   transition: all 0.3s;
 }
 .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; background: rgba(255,255,255,0.06); }
-.hero-badges {
-  display: flex; gap: 16px; margin-top: 44px;
-  opacity: 0; transform: translateY(14px);
-}
-.hero-badge {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 14px; border-radius: 50px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
-}
-.hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
-.hero-badge span { font-size: 0.72rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.7); }
-.hero-scroll-hint {
-  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  z-index: 3; opacity: 0;
-}
-.hero-scroll-hint span { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
-.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent); animation: scrollPulse 2s ease-in-out infinite; }
-@keyframes scrollPulse { 0%,100% { opacity: 0.4; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(0.7); } }
-
-/* ===== STATS BAR ===== */
-#stats {
-  background: var(--deep);
-  padding: 40px 0;
-  position: relative; z-index: 1;
-}
-.stats-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-}
-.stat-item {
-  text-align: center; padding: 20px 16px;
-  border-right: 1px solid rgba(255,255,255,0.08);
-}
-.stat-item:last-child { border-right: none; }
-.stat-number {
-  font-family: var(--ff-display); font-size: 2.4rem; font-weight: 700;
-  color: var(--gold-light); line-height: 1; margin-bottom: 6px;
-}
-.stat-label {
-  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
-  color: rgba(255,255,255,0.5);
-}
-
 /* ===== SECTION BASE ===== */
 section { position: relative; z-index: 1; }
 .section-eyebrow {
@@ -665,13 +620,10 @@ footer {
   .nav-hamburger { display: flex; }
   .container { padding: 0 20px; }
   .services-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .stat-item:nth-child(2) { border-right: none; }
   .faq-grid { grid-template-columns: 1fr; gap: 0; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero-blob { width: 80vw; right: 50%; transform: translateX(50%); top: 10%; opacity: 0.25; }
   .hero-content { padding-top: calc(var(--nav-h) + 40px); }
-  .hero-badges { flex-wrap: wrap; }
   .about-floating-card { left: -10px; }
 }
 @media (max-width: 480px) {
@@ -685,7 +637,6 @@ footer {
 /* ===== ANIMATIONS (pure CSS fallbacks) ===== */
 @media (prefers-reduced-motion: reduce) {
   .testimonials-track { animation: none; }
-  .scroll-line { animation: none; }
 }
 </style>
 </head>
@@ -767,49 +718,6 @@ footer {
         </a>
       </div>
 
-      <div class="hero-badges" id="heroBadges">
-        <div class="hero-badge">
-          <div class="hero-badge-dot"></div>
-          <span>CRM ativo</span>
-        </div>
-        <div class="hero-badge">
-          <div class="hero-badge-dot"></div>
-          <span>Atendimento online</span>
-        </div>
-        <div class="hero-badge">
-          <div class="hero-badge-dot"></div>
-          <span>Teixeira de Freitas, BA</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-scroll-hint" id="heroScrollHint" aria-hidden="true">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section id="stats" aria-label="Números da clínica">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat-item">
-        <div class="stat-number" data-target="3200" data-suffix="+">0</div>
-        <div class="stat-label">Pacientes atendidos</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number" data-target="8" data-suffix=" anos">0</div>
-        <div class="stat-label">De experiência</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number" data-target="6" data-suffix="">0</div>
-        <div class="stat-label">Especializações</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number" data-target="98" data-suffix="%">0</div>
-        <div class="stat-label">Satisfação dos pacientes</div>
-      </div>
     </div>
   </div>
 </section>
@@ -1384,7 +1292,7 @@ document.querySelectorAll('.faq-question').forEach(q => {
 window.addEventListener('load', () => {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     /* Fallback: just show everything */
-    document.querySelectorAll('.reveal, .hero-eyebrow, .hero-subtitle, .hero-actions, .hero-badges, .hero-scroll-hint, .word').forEach(el => {
+    document.querySelectorAll('.reveal, .hero-eyebrow, .hero-subtitle, .hero-actions, .word').forEach(el => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
@@ -1398,9 +1306,7 @@ window.addEventListener('load', () => {
   tl.to('#heroEyebrow', { opacity: 1, y: 0, duration: 0.7, delay: 0.2 })
     .to('.word', { opacity: 1, y: 0, stagger: 0.07, duration: 0.6 }, '-=0.3')
     .to('#heroSubtitle', { opacity: 1, y: 0, duration: 0.7 }, '-=0.2')
-    .to('#heroActions', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
-    .to('#heroBadges', { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
-    .to('#heroScrollHint', { opacity: 1, duration: 0.5 }, '-=0.1');
+    .to('#heroActions', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
 
   /* Hero image */
   gsap.from('#heroBlob', { scale: 1.06, opacity: 0, duration: 1.4, ease: 'power3.out', delay: 0.1 });
@@ -1433,30 +1339,6 @@ window.addEventListener('load', () => {
     stagger: { each: 0.1, from: 'start' },
     duration: 0.8, ease: 'power3.out',
     scrollTrigger: { trigger: '.services-grid', start: 'top 80%', once: true }
-  });
-
-  /* Stats counter */
-  const statNums = document.querySelectorAll('.stat-number[data-target]');
-  let countersStarted = false;
-  ScrollTrigger.create({
-    trigger: '#stats',
-    start: 'top 85%',
-    once: true,
-    onEnter: () => {
-      if (countersStarted) return;
-      countersStarted = true;
-      statNums.forEach(el => {
-        const target = parseInt(el.dataset.target);
-        const suffix = el.dataset.suffix || '';
-        const dur = target > 100 ? 1.8 : 1.2;
-        gsap.to({ val: 0 }, {
-          val: target, duration: dur, ease: 'power2.out',
-          onUpdate: function() {
-            el.textContent = Math.round(this.targets()[0].val).toLocaleString('pt-BR') + suffix;
-          }
-        });
-      });
-    }
   });
 
   /* About section slight parallax on image */

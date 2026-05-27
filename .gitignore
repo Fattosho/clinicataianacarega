@@ -1,0 +1,11 @@
+# Local exports and drafts
+page_content*/
+index nova.html
+Cuidado em*.html
+
+# Vercel local project metadata
+.vercel/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
